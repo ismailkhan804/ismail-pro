@@ -1,0 +1,1551 @@
+ <!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="JobHive — Find your dream job with AI-powered recommendations. Premium job portal for candidates and employers." />
+<title>JobHive — Find Your Dream Career</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script type="module" src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+<script> 
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['Poppins', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            50:  '#eef2ff',
+            100: '#e0e7ff',
+            200: '#c7d2fe',
+            300: '#a5b4fc',
+            400: '#818cf8',
+            500: '#6366f1',
+            600: '#4f46e5',
+            700: '#4338ca',
+            800: '#3730a3',
+            900: '#312e81',
+          }
+        },
+        animation: {
+          'float': 'float 6s ease-in-out infinite',
+          'float-slow': 'float 9s ease-in-out infinite',
+          'blob': 'blob 12s infinite',
+          'fade-up': 'fadeUp .8s ease-out both',
+          'fade-in': 'fadeIn 1s ease-out both',
+          'slide-in': 'slideIn .6s ease-out both',
+          'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
+          'spin-slow': 'spin 18s linear infinite',
+          'gradient': 'gradient 8s ease infinite',
+        },
+        keyframes: {
+          float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-18px)' } },
+          blob: { '0%,100%': { transform: 'translate(0,0) scale(1)' }, '33%': { transform: 'translate(40px,-30px) scale(1.1)' }, '66%': { transform: 'translate(-30px,30px) scale(.95)' } },
+          fadeUp: { '0%': { opacity: 0, transform: 'translateY(30px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+          fadeIn: { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
+          slideIn: { '0%': { opacity: 0, transform: 'translateX(-20px)' }, '100%': { opacity: 1, transform: 'translateX(0)' } },
+          pulseSoft: { '0%,100%': { opacity: 1 }, '50%': { opacity: .6 } },
+          gradient: { '0%,100%': { backgroundPosition: '0% 50%' }, '50%': { backgroundPosition: '100% 50%' } },
+        },
+        backdropBlur: { xs: '2px' },
+      }
+    }
+  }
+</script>
+
+  <style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f8fafc;
+    --surface: rgba(255,255,255,.7);
+    --border: rgba(15,23,42,.08);
+    --text: #0f172a;
+    --text-soft: #475569;
+    --muted: #94a3b8;
+    --grad-1: #6366f1;
+    --grad-2: #8b5cf6;
+    --grad-3: #ec4899;
+  }
+  html.dark {
+    --bg: #0b1020;
+    --bg-soft: #0f1530;
+    --surface: rgba(20,25,50,.55);
+    --border: rgba(255,255,255,.08);
+    --text: #e6eaf5;
+    --text-soft: #a5b0cf;
+    --muted: #6b7494;
+  }
+  * { -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: background .4s ease, color .4s ease;
+  }
+  .font-display { font-family: 'Poppins', sans-serif; }
+
+  /* Backgrounds */
+  .bg-page { background: var(--bg); }
+  .bg-soft { background: var(--bg-soft); }
+  .text-main { color: var(--text); }
+  .text-soft { color: var(--text-soft); }
+  .text-muted { color: var(--muted); }
+  .border-soft { border-color: var(--border); }
+
+  /* Glassmorphism */
+  .glass {
+    background: var(--surface);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid var(--border);
+  }
+  .glass-strong {
+    background: rgba(255,255,255,.55);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255,255,255,.5);
+  }
+  html.dark .glass-strong {
+    background: rgba(20,25,50,.55);
+    border: 1px solid rgba(255,255,255,.08);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .gradient-bg {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+  }
+  .gradient-bg-soft {
+    background: linear-gradient(135deg, rgba(99,102,241,.1), rgba(139,92,246,.1), rgba(236,72,153,.1));
+  }
+
+  /* Hero blobs */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: .55;
+    z-index: 0;
+    pointer-events: none;
+  }
+  html.dark .blob { opacity: .35; }
+
+  /* Buttons */
+  .btn-primary {
+    position: relative;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    padding: .75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+    box-shadow: 0 10px 25px -10px rgba(99,102,241,.6);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 35px -10px rgba(99,102,241,.7); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--x,50%) var(--y,50%), rgba(255,255,255,.4), transparent 60%);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .btn-primary:hover::after { opacity: 1; }
+
+  .btn-ghost {
+    padding: .75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: var(--surface);
+    transition: all .2s ease;
+  }
+  .btn-ghost:hover { border-color: #6366f1; color: #6366f1; transform: translateY(-2px); }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: all .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 25px 50px -12px rgba(99,102,241,.25);
+    border-color: rgba(99,102,241,.3);
+  }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: all .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(#6366f1,#8b5cf6); border-radius: 10px; }
+
+  /* Skeleton */
+  .skeleton {
+    background: linear-gradient(90deg, rgba(148,163,184,.15) 25%, rgba(148,163,184,.3) 50%, rgba(148,163,184,.15) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite;
+    border-radius: 8px;
+  }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* Marquee */
+  .marquee { display: flex; gap: 3rem; animation: marquee 30s linear infinite; }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,.55);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s ease;
+  }
+  .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+  .modal-panel {
+    transform: translateY(20px) scale(.97);
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal-backdrop.open .modal-panel { transform: translateY(0) scale(1); }
+
+  /* Tabs */
+  .tab-btn { padding: .5rem 1rem; border-radius: 10px; font-weight: 500; color: var(--text-soft); transition: all .2s; }
+  .tab-btn.active { background: linear-gradient(135deg,#6366f1,#8b5cf6); color: white; }
+
+  /* Badge */
+  .badge {
+    display: inline-flex; align-items: center; gap: .35rem;
+    padding: .25rem .65rem; border-radius: 999px;
+    font-size: .72rem; font-weight: 600;
+    background: rgba(99,102,241,.12); color: #6366f1;
+  }
+  html.dark .badge { background: rgba(129,140,248,.15); color: #a5b4fc; }
+
+  /* Nav link underline */
+  .nav-link { position: relative; padding: .5rem .25rem; font-weight: 500; color: var(--text-soft); transition: color .2s; }
+  .nav-link:hover { color: var(--text); }
+  .nav-link::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -4px;
+    height: 2px; background: linear-gradient(90deg,#6366f1,#8b5cf6);
+    transform: scaleX(0); transform-origin: left; transition: transform .3s;
+    border-radius: 2px;
+  }
+  .nav-link:hover::after { transform: scaleX(1); }
+
+  /* Toggle */
+  .theme-toggle {
+    width: 40px; height: 40px; border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--surface); border: 1px solid var(--border);
+    transition: all .2s;
+  }
+  .theme-toggle:hover { transform: rotate(15deg); border-color: #6366f1; }
+
+  /* Focus */
+  *:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; border-radius: 8px; }
+
+  /* Hide scrollbar utility */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Progress bar */
+  .progress {
+    height: 6px; border-radius: 999px;
+    background: rgba(148,163,184,.2);
+    overflow: hidden;
+  }
+  .progress > span {
+    display: block; height: 100%;
+    background: linear-gradient(90deg,#6366f1,#8b5cf6,#ec4899);
+    border-radius: 999px;
+  }
+
+  /* Ripple */
+  .ripple { position: relative; overflow: hidden; }
+  .ripple span.ripple-circle {
+    position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,.5);
+    transform: scale(0); animation: ripple .6s linear;
+    pointer-events: none;
+  }
+  @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+  /* Testimonial slider */
+  .testimonial-track { display: flex; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+
+  /* Mobile menu */
+  .mobile-menu { transform: translateX(100%); transition: transform .35s ease; }
+  .mobile-menu.open { transform: translateX(0); }
+
+  /* Search bar glow */
+  .search-glow:focus-within {
+    box-shadow: 0 0 0 4px rgba(99,102,241,.18), 0 20px 40px -15px rgba(99,102,241,.4);
+    border-color: #6366f1;
+  }
+
+  /* Floating shapes */
+  .float-shape {
+    position: absolute; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(99,102,241,.2), rgba(139,92,246,.2));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.2);
+  }
+
+  /* Category hover */
+  .cat-card { transition: all .3s; }
+  .cat-card:hover { transform: translateY(-4px) scale(1.02); }
+  .cat-card:hover .cat-icon { transform: rotate(-8deg) scale(1.1); }
+  .cat-icon { transition: transform .3s; }
+
+  /* Chart bars */
+  .chart-bar {
+    background: linear-gradient(180deg, #6366f1, #8b5cf6);
+    border-radius: 6px 6px 0 0;
+    transition: height .8s cubic-bezier(.2,.8,.2,1);
+  }
+
+  /* Stat card pulse dot */
+  .pulse-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 0 rgba(16,185,129,.7);
+    animation: pulseDot 2s infinite;
+  }
+  @keyframes pulseDot {
+    0% { box-shadow: 0 0 0 0 rgba(16,185,129,.7); }
+    70% { box-shadow: 0 0 0 10px rgba(16,185,129,0); }
+    100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  }
+</style> 
+</head>
+
+<body class="bg-page text-main">
+
+<!-- ============ NAVBAR ============ -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="glass-strong mt-3 rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 group">
+        <div class="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center shadow-lg shadow-brand-500/30 group-hover:rotate-12 transition-transform">
+          <i data-lucide="hexagon" class="w-6 h-6 text-white"></i>
+        </div>
+        <div class="font-display font-extrabold text-xl">
+          Job<span class="gradient-text">Hive</span>
+        </div>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden lg:flex items-center gap-6">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#jobs" class="nav-link">Jobs</a>
+        <a href="#companies" class="nav-link">Companies</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#blog" class="nav-link">Blog</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Right -->
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+        </button>
+        <button onclick="openModal('loginModal')" class="hidden sm:inline-flex btn-ghost !py-2 !px-4 text-sm">Login</button>
+        <button onclick="openModal('registerModal')" class="hidden sm:inline-flex btn-primary !py-2 !px-4 text-sm ripple">Register</button>
+        <button id="mobileMenuBtn" class="lg:hidden theme-toggle" aria-label="Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div id="mobileMenu" class="mobile-menu fixed top-0 right-0 h-full w-80 max-w-[85vw] z-[60] glass-strong p-6 shadow-2xl">
+  <div class="flex items-center justify-between mb-8">
+    <div class="font-display font-bold text-xl">Menu</div>
+    <button onclick="toggleMobileMenu()" class="theme-toggle"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+  <nav class="flex flex-col gap-4">
+    <a href="#home" onclick="toggleMobileMenu()" class="nav-link text-base">Home</a>
+    <a href="#jobs" onclick="toggleMobileMenu()" class="nav-link text-base">Jobs</a>
+    <a href="#companies" onclick="toggleMobileMenu()" class="nav-link text-base">Companies</a>
+    <a href="#categories" onclick="toggleMobileMenu()" class="nav-link text-base">Categories</a>
+    <a href="#about" onclick="toggleMobileMenu()" class="nav-link text-base">About</a>
+    <a href="#blog" onclick="toggleMobileMenu()" class="nav-link text-base">Blog</a>
+    <a href="#contact" onclick="toggleMobileMenu()" class="nav-link text-base">Contact</a>
+  </nav>
+  <div class="mt-8 flex flex-col gap-3">
+    <button onclick="openModal('loginModal'); toggleMobileMenu()" class="btn-ghost">Login</button>
+    <button onclick="openModal('registerModal'); toggleMobileMenu()" class="btn-primary ripple">Register</button>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+  <!-- Background blobs -->
+  <div class="blob w-[400px] h-[400px] bg-brand-500 top-10 -left-20 animate-blob"></div>
+  <div class="blob w-[500px] h-[500px] bg-purple-500 top-40 right-0 animate-blob" style="animation-delay:-4s"></div>
+  <div class="blob w-[300px] h-[300px] bg-pink-400 bottom-0 left-1/3 animate-blob" style="animation-delay:-8s"></div>
+
+  <!-- Floating shapes -->
+  <div class="float-shape hidden md:block w-20 h-20 top-32 right-[15%] animate-float"></div>
+  <div class="float-shape hidden md:block w-14 h-14 top-60 left-[10%] animate-float-slow"></div>
+  <div class="float-shape hidden md:block w-16 h-16 bottom-20 right-[25%] animate-float" style="animation-delay:-2s"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Left content -->
+      <div class="animate-fade-up">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6">
+          <span class="pulse-dot"></span>
+          <span class="text-sm font-medium">12,450+ new jobs this week</span>
+        </div>
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
+          Find Your <span class="gradient-text">Dream Career</span><br/>
+          With <span class="relative inline-block">
+            <span class="gradient-text">AI Power</span>
+            <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 10" fill="none">
+              <path d="M2 7 Q 50 1, 100 5 T 198 4" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
+              <defs><linearGradient id="g1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+            </svg>
+          </span>
+        </h1>
+        <p class="mt-6 text-lg text-soft max-w-xl">
+          Connect with top employers worldwide. Get AI-powered job recommendations, build your resume, and land your next role — faster than ever.
+        </p>
+
+        <!-- Search bar -->
+        <div class="mt-8 glass rounded-2xl p-2 search-glow transition-all">
+          <div class="grid md:grid-cols-[1.3fr_1fr_1fr_auto] gap-2">
+            <div class="flex items-center gap-2 px-3 py-2">
+              <i data-lucide="search" class="w-5 h-5 text-muted"></i>
+              <input id="keywordInput" type="text" placeholder="Job title, keyword..." class="bg-transparent outline-none flex-1 placeholder:text-muted"/>
+            </div>
+            <div class="flex items-center gap-2 px-3 py-2 border-l border-soft hidden md:flex">
+              <i data-lucide="map-pin" class="w-5 h-5 text-muted"></i>
+              <input type="text" placeholder="Location" class="bg-transparent outline-none flex-1 placeholder:text-muted"/>
+            </div>
+            <div class="flex items-center gap-2 px-3 py-2 border-l border-soft hidden md:flex">
+              <i data-lucide="briefcase" class="w-5 h-5 text-muted"></i>
+              <select class="bg-transparent outline-none flex-1 text-main">
+                <option>All Categories</option>
+                <option>Technology</option>
+                <option>Design</option>
+                <option>Marketing</option>
+                <option>Finance</option>
+              </select>
+            </div>
+            <button class="btn-primary ripple flex items-center gap-2 justify-center">
+              <i data-lucide="search" class="w-4 h-4"></i>
+              <span>Search</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Popular searches -->
+        <div class="mt-6 flex flex-wrap items-center gap-2">
+          <span class="text-sm text-muted">Popular:</span>
+          <button class="text-sm px-3 py-1 rounded-full glass hover:border-brand-500 transition">Remote</button>
+          <button class="text-sm px-3 py-1 rounded-full glass hover:border-brand-500 transition">React Developer</button>
+          <button class="text-sm px-3 py-1 rounded-full glass hover:border-brand-500 transition">Product Designer</button>
+          <button class="text-sm px-3 py-1 rounded-full glass hover:border-brand-500 transition">Data Analyst</button>
+        </div>
+
+        <!-- CTAs -->
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button onclick="openModal('candidateDashModal')" class="btn-primary ripple inline-flex items-center gap-2">
+            <i data-lucide="user" class="w-4 h-4"></i>
+            I'm a Candidate
+          </button>
+          <button onclick="openModal('employerDashModal')" class="btn-ghost inline-flex items-center gap-2">
+            <i data-lucide="building-2" class="w-4 h-4"></i>
+            I'm an Employer
+          </button>
+        </div>
+      </div>
+
+      <!-- Right illustration -->
+      <div class="relative animate-fade-in" style="animation-delay:.2s">
+        <div class="relative aspect-square max-w-lg mx-auto">
+          <!-- Lottie illustration -->
+          <lottie-player
+            src="https://assets2.lottiefiles.com/packages/lf20_ysu44a2j.json"
+            background="transparent"
+            speed="1"
+            loop
+            autoplay
+            class="w-full h-full"
+          ></lottie-player>
+
+          <!-- Floating cards -->
+          <div class="absolute top-4 -left-4 glass rounded-2xl p-4 shadow-xl animate-float">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center">
+                <i data-lucide="briefcase" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <div class="text-xs text-muted">New Job</div>
+                <div class="font-semibold text-sm">Senior Designer</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute bottom-10 -right-2 glass rounded-2xl p-4 shadow-xl animate-float-slow">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-green-500"></i>
+              </div>
+              <div>
+                <div class="text-xs text-muted">Hired!</div>
+                <div class="font-semibold text-sm">+2,450 this month</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute top-1/2 -right-6 glass rounded-2xl p-3 shadow-xl animate-float" style="animation-delay:-3s">
+            <div class="flex items-center gap-2">
+              <div class="flex -space-x-2">
+                <div class="w-7 h-7 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 border-2 border-white dark:border-slate-900"></div>
+                <div class="w-7 h-7 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 border-2 border-white dark:border-slate-900"></div>
+                <div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 border-2 border-white dark:border-slate-900"></div>
+              </div>
+              <div class="text-xs">
+                <div class="font-bold">4.9★</div>
+                <div class="text-muted">2.4k reviews</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trusted companies -->
+    <div class="mt-20 reveal">
+      <p class="text-center text-sm text-muted mb-6">TRUSTED BY TEAMS AT LEADING COMPANIES</p>
+      <div class="relative overflow-hidden">
+        <div class="marquee">
+          <div class="flex gap-12 items-center text-2xl font-display font-bold text-muted">
+            <span>◆ Google</span><span>✦ Microsoft</span><span>◉ Apple</span><span>▲ Vercel</span>
+            <span>● Stripe</span><span>◈ Netflix</span><span>✧ Adobe</span><span>◐ Spotify</span>
+            <span>◆ Google</span><span>✦ Microsoft</span><span>◉ Apple</span><span>▲ Vercel</span>
+            <span>● Stripe</span><span>◈ Netflix</span><span>✧ Adobe</span><span>◐ Spotify</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="py-16 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+      <div class="card p-6 text-center">
+        <div class="w-12 h-12 mx-auto rounded-xl gradient-bg flex items-center justify-center mb-3">
+          <i data-lucide="briefcase" class="w-6 h-6 text-white"></i>
+        </div>
+        <div class="font-display font-extrabold text-3xl lg:text-4xl gradient-text counter" data-target="124500">0</div>
+        <div class="text-sm text-soft mt-1">Jobs Posted</div>
+      </div>
+      <div class="card p-6 text-center">
+        <div class="w-12 h-12 mx-auto rounded-xl gradient-bg flex items-center justify-center mb-3">
+          <i data-lucide="building-2" class="w-6 h-6 text-white"></i>
+        </div>
+        <div class="font-display font-extrabold text-3xl lg:text-4xl gradient-text counter" data-target="8600">0</div>
+        <div class="text-sm text-soft mt-1">Companies</div>
+      </div>
+      <div class="card p-6 text-center">
+        <div class="w-12 h-12 mx-auto rounded-xl gradient-bg flex items-center justify-center mb-3">
+          <i data-lucide="users" class="w-6 h-6 text-white"></i>
+        </div>
+        <div class="font-display font-extrabold text-3xl lg:text-4xl gradient-text counter" data-target="2400000">0</div>
+        <div class="text-sm text-soft mt-1">Active Users</div>
+      </div>
+      <div class="card p-6 text-center">
+        <div class="w-12 h-12 mx-auto rounded-xl gradient-bg flex items-center justify-center mb-3">
+          <i data-lucide="trophy" class="w-6 h-6 text-white"></i>
+        </div>
+        <div class="font-display font-extrabold text-3xl lg:text-4xl gradient-text counter" data-target="98000">0</div>
+        <div class="text-sm text-soft mt-1">Successful Hires</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED JOBS ============ -->
+<section id="jobs" class="py-20 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+      <div>
+        <span class="badge"><i data-lucide="sparkles" class="w-3 h-3"></i> Featured</span>
+        <h2 class="font-display font-extrabold text-3xl lg:text-4xl mt-3">Handpicked <span class="gradient-text">Top Jobs</span></h2>
+        <p class="text-soft mt-2 max-w-xl">Curated opportunities from the world's most innovative companies.</p>
+      </div>
+      <div class="flex gap-2">
+        <button class="tab-btn active" data-filter="all">All</button>
+        <button class="tab-btn" data-filter="remote">Remote</button>
+        <button class="tab-btn" data-filter="onsite">On-site</button>
+        <button class="tab-btn" data-filter="hybrid">Hybrid</button>
+      </div>
+    </div>
+
+    <div id="jobsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Jobs injected by JS -->
+    </div>
+
+    <div class="text-center mt-10 reveal">
+      <button class="btn-ghost inline-flex items-center gap-2">
+        View all jobs <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOP COMPANIES ============ -->
+<section id="companies" class="py-20 bg-soft relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 reveal">
+      <span class="badge"><i data-lucide="building" class="w-3 h-3"></i> Top Employers</span>
+      <h2 class="font-display font-extrabold text-3xl lg:text-4xl mt-3">Leading <span class="gradient-text">Companies</span> Hiring Now</h2>
+      <p class="text-soft mt-2 max-w-2xl mx-auto">Join the teams shaping the future of technology, design, and business.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Company cards -->
+      <div class="card p-6 reveal">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-white font-bold text-xl">G</div>
+          <button class="text-muted hover:text-brand-500"><i data-lucide="bookmark" class="w-5 h-5"></i></button>
+        </div>
+        <h3 class="font-display font-bold text-lg">Google</h3>
+        <p class="text-sm text-soft">Mountain View, CA</p>
+        <div class="flex items-center gap-1 mt-2 text-sm">
+          <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+          <span class="font-semibold">4.8</span>
+          <span class="text-muted">(12.4k reviews)</span>
+        </div>
+        <div class="flex items-center justify-between mt-4 pt-4 border-t border-soft">
+          <span class="text-sm text-soft"><strong class="text-main">248</strong> open roles</span>
+          <button class="text-sm font-semibold text-brand-500 hover:underline">Follow</button>
+        </div>
+      </div>
+
+      <div class="card p-6 reveal">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-xl">M</div>
+          <button class="text-muted hover:text-brand-500"><i data-lucide="bookmark" class="w-5 h-5"></i></button>
+        </div>
+        <h3 class="font-display font-bold text-lg">Microsoft</h3>
+        <p class="text-sm text-soft">Redmond, WA</p>
+        <div class="flex items-center gap-1 mt-2 text-sm">
+          <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+          <span class="font-semibold">4.6</span>
+          <span class="text-muted">(9.8k reviews)</span>
+        </div>
+        <div class="flex items-center justify-between mt-4 pt-4 border-t border-soft">
+          <span class="text-sm text-soft"><strong class="text-main">182</strong> open roles</span>
+          <button class="text-sm font-semibold text-brand-500 hover:underline">Follow</button>
+        </div>
+      </div>
+
+      <div class="card p-6 reveal">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-white font-bold text-xl">S</div>
+          <button class="text-muted hover:text-brand-500"><i data-lucide="bookmark" class="w-5 h-5"></i></button>
+        </div>
+        <h3 class="font-display font-bold text-lg">Stripe</h3>
+        <p class="text-sm text-soft">San Francisco, CA</p>
+        <div class="flex items-center gap-1 mt-2 text-sm">
+          <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+          <span class="font-semibold">4.7</span>
+          <span class="text-muted">(5.2k reviews)</span>
+        </div>
+        <div class="flex items-center justify-between mt-4 pt-4 border-t border-soft">
+          <span class="text-sm text-soft"><strong class="text-main">96</strong> open roles</span>
+          <button class="text-sm font-semibold text-brand-500 hover:underline">Follow</button>
+        </div>
+      </div>
+
+      <div class="card p-6 reveal">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center text-white font-bold text-xl">S</div>
+          <button class="text-muted hover:text-brand-500"><i data-lucide="bookmark" class="w-5 h-5"></i></button>
+        </div>
+        <h3 class="font-display font-bold text-lg">Spotify</h3>
+        <p class="text-sm text-soft">Stockholm, SE</p>
+        <div class="flex items-center gap-1 mt-2 text-sm">
+          <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+          <span class="font-semibold">4.5</span>
+          <span class="text-muted">(3.1k reviews)</span>
+        </div>
+        <div class="flex items-center justify-between mt-4 pt-4 border-t border-soft">
+          <span class="text-sm text-soft"><strong class="text-main">74</strong> open roles</span>
+          <button class="text-sm font-semibold text-brand-500 hover:underline">Follow</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section id="categories" class="py-20 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 reveal">
+      <span class="badge"><i data-lucide="layout-grid" class="w-3 h-3"></i> Browse</span>
+      <h2 class="font-display font-extrabold text-3xl lg:text-4xl mt-3">Explore <span class="gradient-text">Categories</span></h2>
+      <p class="text-soft mt-2">Find opportunities across 12+ industry categories.</p>
+    </div>
+
+    <div id="categoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section id="about" class="py-20 bg-soft relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <span class="badge"><i data-lucide="award" class="w-3 h-3"></i> Why JobHive</span>
+        <h2 class="font-display font-extrabold text-3xl lg:text-4xl mt-3">Built for the <span class="gradient-text">modern</span> job seeker</h2>
+        <p class="text-soft mt-4">We combine AI intelligence with a human-first design to make your job search effortless, fast, and successful.</p>
+
+        <div class="mt-8 space-y-5">
+          <div class="flex gap-4">
+            <div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center shrink-0">
+              <i data-lucide="brain-circuit" class="w-6 h-6 text-white"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg">AI-Powered Matching</h4>
+              <p class="text-soft text-sm mt-1">Our ML engine matches you with roles that fit your skills, experience, and goals.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center shrink-0">
+              <i data-lucide="file-text" class="w-6 h-6 text-white"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg">Smart Resume Builder</h4>
+              <p class="text-soft text-sm mt-1">Build ATS-friendly resumes in minutes with AI suggestions and real-time scoring.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg">Verified Employers</h4>
+              <p class="text-soft text-sm mt-1">Every company is manually verified. No scams, no spam — only legitimate opportunities.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center shrink-0">
+              <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg">Instant Alerts</h4>
+              <p class="text-soft text-sm mt-1">Be the first to apply. Get real-time notifications for new jobs matching your profile.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal relative">
+        <div class="card p-6 relative">
+          <div class="flex items-center justify-between mb-4">
+            <h4 class="font-display font-bold">Profile Strength</h4>
+            <span class="text-sm text-muted">85%</span>
+          </div>
+          <div class="progress"><span style="width:85%"></span></div>
+
+          <div class="mt-6 space-y-3">
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-green-500/10">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-green-500"></i>
+              <span class="text-sm">Profile photo added</span>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-green-500/10">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-green-500"></i>
+              <span class="text-sm">Resume uploaded</span>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-green-500/10">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-green-500"></i>
+              <span class="text-sm">Skills verified</span>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-amber-500/10">
+              <i data-lucide="alert-circle" class="w-5 h-5 text-amber-500"></i>
+              <span class="text-sm">Add portfolio link</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-6 border-t border-soft">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-sm font-semibold">Weekly Applications</span>
+              <span class="text-sm text-muted">Last 7 days</span>
+            </div>
+            <div class="flex items-end gap-2 h-24">
+              <div class="chart-bar flex-1" style="height:40%"></div>
+              <div class="chart-bar flex-1" style="height:65%"></div>
+              <div class="chart-bar flex-1" style="height:50%"></div>
+              <div class="chart-bar flex-1" style="height:80%"></div>
+              <div class="chart-bar flex-1" style="height:70%"></div>
+              <div class="chart-bar flex-1" style="height:90%"></div>
+              <div class="chart-bar flex-1" style="height:60%"></div>
+            </div>
+            <div class="flex justify-between text-xs text-muted mt-2">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute -top-6 -right-6 glass rounded-2xl p-4 shadow-xl animate-float hidden md:block">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center">
+              <i data-lucide="trending-up" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <div class="text-xs text-muted">Profile views</div>
+              <div class="font-bold">+247% ↑</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="py-20 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 reveal">
+      <span class="badge"><i data-lucide="message-circle" class="w-3 h-3"></i> Testimonials</span>
+      <h2 class="font-display font-extrabold text-3xl lg:text-4xl mt-3">Loved by <span class="gradient-text">thousands</span></h2>
+    </div>
+
+    <div class="relative overflow-hidden reveal">
+      <div id="testimonialTrack" class="testimonial-track">
+        <!-- injected by JS -->
+      </div>
+      <div class="flex items-center justify-center gap-3 mt-8">
+        <button id="prevTestimonial" class="theme-toggle"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+        <div id="testimonialDots" class="flex gap-2"></div>
+        <button id="nextTestimonial" class="theme-toggle"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOG ============ -->
+<section id="blog" class="py-20 bg-soft relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-end justify-between mb-10 reveal">
+      <div>
+        <span class="badge"><i data-lucide="newspaper" class="w-3 h-3"></i> Blog</span>
+        <h2 class="font-display font-extrabold text-3xl lg:text-4xl mt-3">Latest <span class="gradient-text">Insights</span></h2>
+      </div>
+      <a href="#" class="hidden sm:inline-flex items-center gap-2 text-brand-500 font-semibold hover:underline">
+        View all <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="card overflow-hidden reveal group cursor-pointer">
+        <div class="aspect-video gradient-bg-soft relative overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/40 to-purple-500/40"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <i data-lucide="file-text" class="w-16 h-16 text-white/70"></i>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 text-xs text-muted mb-3">
+            <span>Career Tips</span> • <span>5 min read</span>
+          </div>
+          <h3 class="font-display font-bold text-lg group-hover:text-brand-500 transition">10 Resume Mistakes That Cost You Interviews</h3>
+          <p class="text-soft text-sm mt-2">Avoid these common pitfalls and make your resume stand out from the crowd.</p>
+          <div class="flex items-center gap-3 mt-4 pt-4 border-t border-soft">
+            <div class="w-8 h-8 rounded-full gradient-bg"></div>
+            <div class="text-xs">
+              <div class="font-semibold">Sarah Chen</div>
+              <div class="text-muted">Jul 25, 2026</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card overflow-hidden reveal group cursor-pointer">
+        <div class="aspect-video gradient-bg-soft relative overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-pink-500/40 to-rose-500/40"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <i data-lucide="brain-circuit" class="w-16 h-16 text-white/70"></i>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 text-xs text-muted mb-3">
+            <span>AI & Tech</span> • <span>8 min read</span>
+          </div>
+          <h3 class="font-display font-bold text-lg group-hover:text-brand-500 transition">How AI Is Reshaping the Hiring Process in 2026</h3>
+          <p class="text-soft text-sm mt-2">From resume screening to interview scheduling — the future is automated.</p>
+          <div class="flex items-center gap-3 mt-4 pt-4 border-t border-soft">
+            <div class="w-8 h-8 rounded-full gradient-bg"></div>
+            <div class="text-xs">
+              <div class="font-semibold">Marcus Lee</div>
+              <div class="text-muted">Jul 22, 2026</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card overflow-hidden reveal group cursor-pointer">
+        <div class="aspect-video gradient-bg-soft relative overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/40 to-teal-500/40"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <i data-lucide="trending-up" class="w-16 h-16 text-white/70"></i>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 text-xs text-muted mb-3">
+            <span>Salary Guide</span> • <span>6 min read</span>
+          </div>
+          <h3 class="font-display font-bold text-lg group-hover:text-brand-500 transition">Top Paying Remote Jobs You Can Apply For Today</h3>
+          <p class="text-soft text-sm mt-2">Discover the highest-paying remote roles across tech, design, and marketing.</p>
+          <div class="flex items-center gap-3 mt-4 pt-4 border-t border-soft">
+            <div class="w-8 h-8 rounded-full gradient-bg"></div>
+            <div class="text-xs">
+              <div class="font-semibold">Priya Patel</div>
+              <div class="text-muted">Jul 18, 2026</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section id="contact" class="py-20 relative">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="card p-8 lg:p-12 relative overflow-hidden reveal">
+      <div class="blob w-80 h-80 bg-brand-500 -top-20 -right-20"></div>
+      <div class="blob w-80 h-80 bg-pink-500 -bottom-20 -left-20"></div>
+      <div class="relative text-center">
+        <span class="badge"><i data-lucide="mail" class="w-3 h-3"></i> Stay Updated</span>
+        <h2 class="font-display font-extrabold text-3xl lg:text-4xl mt-3">Get <span class="gradient-text">Job Alerts</span> in Your Inbox</h2>
+        <p class="text-soft mt-3 max-w-xl mx-auto">Join 500,000+ professionals receiving weekly curated job opportunities.</p>
+        <form class="mt-8 flex flex-col sm:flex-row gap-3 max-w-lg mx-auto" onsubmit="event.preventDefault(); showToast('Subscribed successfully! 🎉')">
+          <input type="email" required placeholder="you@example.com" class="flex-1 px-5 py-3 rounded-xl bg-transparent border border-soft outline-none focus:border-brand-500 transition"/>
+          <button class="btn-primary ripple">Subscribe</button>
+        </form>
+        <p class="text-xs text-muted mt-4">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="pt-16 pb-8 border-t border-soft">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-8">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center">
+            <i data-lucide="hexagon" class="w-6 h-6 text-white"></i>
+          </div>
+          <div class="font-display font-extrabold text-xl">Job<span class="gradient-text">Hive</span></div>
+        </div>
+        <p class="text-soft text-sm max-w-sm">The world's most modern job portal. AI-powered matching for candidates and employers.</p>
+        <div class="flex gap-3 mt-5">
+          <a href="#" class="theme-toggle" aria-label="Twitter"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+          <a href="#" class="theme-toggle" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+          <a href="#" class="theme-toggle" aria-label="GitHub"><i data-lucide="github" class="w-4 h-4"></i></a>
+          <a href="#" class="theme-toggle" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-display font-bold mb-4">For Candidates</h4>
+        <ul class="space-y-2 text-sm text-soft">
+          <li><a href="#" class="hover:text-brand-500">Browse Jobs</a></li>
+          <li><a href="#" class="hover:text-brand-500">Browse Categories</a></li>
+          <li><a href="#" class="hover:text-brand-500">Resume Builder</a></li>
+          <li><a href="#" class="hover:text-brand-500">Career Advice</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display font-bold mb-4">For Employers</h4>
+        <ul class="space-y-2 text-sm text-soft">
+          <li><a href="#" class="hover:text-brand-500">Post a Job</a></li>
+          <li><a href="#" class="hover:text-brand-500">Pricing Plans</a></li>
+          <li><a href="#" class="hover:text-brand-500">Employer Dashboard</a></li>
+          <li><a href="#" class="hover:text-brand-500">Recruitment Tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display font-bold mb-4">Company</h4>
+        <ul class="space-y-2 text-sm text-soft">
+          <li><a href="#" class="hover:text-brand-500">About Us</a></li>
+          <li><a href="#" class="hover:text-brand-500">Contact</a></li>
+          <li><a href="#" class="hover:text-brand-500">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-brand-500">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-12 pt-6 border-t border-soft flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-sm text-muted">© 2026 JobHive. All rights reserved.</p>
+      <p class="text-sm text-muted">Crafted with <span class="gradient-text">♥</span> for job seekers worldwide.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODALS ============ -->
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('loginModal')">
+  <div class="modal-panel glass-strong rounded-3xl p-8 w-full max-w-md mx-4">
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="font-display font-bold text-2xl">Welcome back</h3>
+      <button onclick="closeModal('loginModal')" class="theme-toggle"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="grid grid-cols-3 gap-3 mb-5">
+      <button class="btn-ghost !py-3 flex items-center justify-center"><i data-lucide="chrome" class="w-5 h-5"></i></button>
+      <button class="btn-ghost !py-3 flex items-center justify-center"><i data-lucide="github" class="w-5 h-5"></i></button>
+      <button class="btn-ghost !py-3 flex items-center justify-center"><i data-lucide="linkedin" class="w-5 h-5"></i></button>
+    </div>
+    <div class="flex items-center gap-3 my-4">
+      <div class="flex-1 h-px bg-[var(--border)]"></div>
+      <span class="text-xs text-muted">OR</span>
+      <div class="flex-1 h-px bg-[var(--border)]"></div>
+    </div>
+    <form class="space-y-4" onsubmit="event.preventDefault(); closeModal('loginModal'); showToast('Welcome back! 👋')">
+      <div>
+        <label class="text-sm font-medium">Email</label>
+        <input type="email" required class="mt-1 w-full px-4 py-3 rounded-xl bg-transparent border border-soft outline-none focus:border-brand-500 transition" placeholder="you@example.com"/>
+      </div>
+      <div>
+        <label class="text-sm font-medium">Password</label>
+        <input type="password" required class="mt-1 w-full px-4 py-3 rounded-xl bg-transparent border border-soft outline-none focus:border-brand-500 transition" placeholder="••••••••"/>
+      </div>
+      <div class="flex items-center justify-between text-sm">
+        <label class="flex items-center gap-2"><input type="checkbox" class="rounded"/> Remember me</label>
+        <a href="#" class="text-brand-500 hover:underline">Forgot password?</a>
+      </div>
+      <button class="btn-primary ripple w-full">Sign In</button>
+    </form>
+    <p class="text-center text-sm mt-5 text-soft">Don't have an account? <button onclick="closeModal('loginModal'); openModal('registerModal')" class="text-brand-500 font-semibold hover:underline">Register</button></p>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div id="registerModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('registerModal')">
+  <div class="modal-panel glass-strong rounded-3xl p-8 w-full max-w-md mx-4">
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="font-display font-bold text-2xl">Create account</h3>
+      <button onclick="closeModal('registerModal')" class="theme-toggle"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="flex gap-2 mb-5">
+      <button class="tab-btn active flex-1" data-role="candidate">Candidate</button>
+      <button class="tab-btn flex-1" data-role="employer">Employer</button>
+    </div>
+    <form class="space-y-4" onsubmit="event.preventDefault(); closeModal('registerModal'); showToast('Account created! 🎉')">
+      <div class="grid grid-cols-2 gap-3">
+        <input type="text" required class="px-4 py-3 rounded-xl bg-transparent border border-soft outline-none focus:border-brand-500 transition" placeholder="First name"/>
+        <input type="text" required class="px-4 py-3 rounded-xl bg-transparent border border-soft outline-none focus:border-brand-500 transition" placeholder="Last name"/>
+      </div>
+      <input type="email" required class="w-full px-4 py-3 rounded-xl bg-transparent border border-soft outline-none focus:border-brand-500 transition" placeholder="Email address"/>
+      <input type="password" required class="w-full px-4 py-3 rounded-xl bg-transparent border border-soft outline-none focus:border-brand-500 transition" placeholder="Password (min 8 chars)"/>
+      <label class="flex items-start gap-2 text-xs text-soft">
+        <input type="checkbox" required class="mt-0.5 rounded"/>
+        <span>I agree to the <a href="#" class="text-brand-500 hover:underline">Terms</a> and <a href="#" class="text-brand-500 hover:underline">Privacy Policy</a></span>
+      </label>
+      <button class="btn-primary ripple w-full">Create Account</button>
+    </form>
+    <p class="text-center text-sm mt-5 text-soft">Already have an account? <button onclick="closeModal('registerModal'); openModal('loginModal')" class="text-brand-500 font-semibold hover:underline">Sign in</button></p>
+  </div>
+</div>
+
+<!-- Job Details Modal -->
+<div id="jobModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('jobModal')">
+  <div class="modal-panel glass-strong rounded-3xl w-full max-w-3xl mx-4">
+    <div id="jobModalContent"></div>
+  </div>
+</div>
+
+<!-- Candidate Dashboard Modal -->
+<div id="candidateDashModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('candidateDashModal')">
+  <div class="modal-panel glass-strong rounded-3xl w-full max-w-5xl mx-4 p-6 lg:p-8">
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center">
+          <i data-lucide="user" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-xl">Candidate Dashboard</h3>
+          <p class="text-sm text-soft">Welcome back, Alex</p>
+        </div>
+      </div>
+      <button onclick="closeModal('candidateDashModal')" class="theme-toggle"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+      <div class="card p-4"><div class="text-xs text-muted">Applied</div><div class="font-display font-bold text-2xl mt-1">47</div></div>
+      <div class="card p-4"><div class="text-xs text-muted">Interviews</div><div class="font-display font-bold text-2xl mt-1">8</div></div>
+      <div class="card p-4"><div class="text-xs text-muted">Saved</div><div class="font-display font-bold text-2xl mt-1">23</div></div>
+      <div class="card p-4"><div class="text-xs text-muted">Profile Views</div><div class="font-display font-bold text-2xl mt-1">312</div></div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-5">
+      <div class="lg:col-span-2 card p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h4 class="font-display font-bold">Recent Applications</h4>
+          <button class="text-sm text-brand-500">View all</button>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-[var(--bg-soft)] transition">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-white font-bold">G</div>
+            <div class="flex-1">
+              <div class="font-semibold text-sm">Senior Frontend Engineer</div>
+              <div class="text-xs text-muted">Google • Applied 2d ago</div>
+            </div>
+            <span class="badge" style="background:rgba(245,158,11,.15); color:#f59e0b">Reviewing</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-[var(--bg-soft)] transition">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-white font-bold">S</div>
+            <div class="flex-1">
+              <div class="font-semibold text-sm">Product Designer</div>
+              <div class="text-xs text-muted">Stripe • Applied 3d ago</div>
+            </div>
+            <span class="badge" style="background:rgba(16,185,129,.15); color:#10b981">Interview</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-[var(--bg-soft)] transition">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold">M</div>
+            <div class="flex-1">
+              <div class="font-semibold text-sm">Full Stack Developer</div>
+              <div class="text-xs text-muted">Microsoft • Applied 5d ago</div>
+            </div>
+            <span class="badge" style="background:rgba(99,102,241,.15); color:#6366f1">Shortlisted</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-5">
+        <h4 class="font-display font-bold mb-4">Quick Actions</h4>
+        <div class="space-y-2">
+          <button class="w-full btn-ghost !justify-start flex items-center gap-3"><i data-lucide="file-text" class="w-4 h-4"></i> Resume Builder</button>
+          <button class="w-full btn-ghost !justify-start flex items-center gap-3"><i data-lucide="upload" class="w-4 h-4"></i> Upload Resume</button>
+          <button class="w-full btn-ghost !justify-start flex items-center gap-3"><i data-lucide="bell" class="w-4 h-4"></i> Job Alerts</button>
+          <button class="w-full btn-ghost !justify-start flex items-center gap-3"><i data-lucide="settings" class="w-4 h-4"></i> Account Settings</button>
+        </div>
+        <div class="mt-5 p-4 rounded-xl gradient-bg-soft">
+          <div class="flex items-center gap-2 mb-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-brand-500"></i>
+            <span class="text-sm font-semibold">AI Match Score</span>
+          </div>
+          <div class="text-3xl font-display font-extrabold gradient-text">92%</div>
+          <p class="text-xs text-soft mt-1">Your profile matches 92% of applied roles.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Employer Dashboard Modal -->
+<div id="employerDashModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('employerDashModal')">
+  <div class="modal-panel glass-strong rounded-3xl w-full max-w-5xl mx-4 p-6 lg:p-8">
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center">
+          <i data-lucide="building-2" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-xl">Employer Dashboard</h3>
+          <p class="text-sm text-soft">Acme Corporation</p>
+        </div>
+      </div>
+      <button onclick="closeModal('employerDashModal')" class="theme-toggle"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+      <div class="card p-4"><div class="text-xs text-muted">Active Jobs</div><div class="font-display font-bold text-2xl mt-1">14</div></div>
+      <div class="card p-4"><div class="text-xs text-muted">Applicants</div><div class="font-display font-bold text-2xl mt-1">284</div></div>
+      <div class="card p-4"><div class="text-xs text-muted">Shortlisted</div><div class="font-display font-bold text-2xl mt-1">37</div></div>
+      <div class="card p-4"><div class="text-xs text-muted">Hired</div><div class="font-display font-bold text-2xl mt-1">9</div></div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-5">
+      <div class="lg:col-span-2 card p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h4 class="font-display font-bold">Hiring Funnel</h4>
+          <span class="text-xs text-muted">This month</span>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span>Applied</span><span class="font-semibold">284</span></div>
+            <div class="progress"><span style="width:100%"></span></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span>Screened</span><span class="font-semibold">142</span></div>
+            <div class="progress"><span style="width:50%"></span></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span>Interviewed</span><span class="font-semibold">58</span></div>
+            <div class="progress"><span style="width:20%"></span></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span>Hired</span><span class="font-semibold">9</span></div>
+            <div class="progress"><span style="width:3%"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-5">
+        <h4 class="font-display font-bold mb-4">Quick Actions</h4>
+        <div class="space-y-2">
+          <button class="w-full btn-primary ripple flex items-center justify-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> Post a Job</button>
+          <button class="w-full btn-ghost !justify-start flex items-center gap-3"><i data-lucide="users" class="w-4 h-4"></i> Manage Applicants</button>
+          <button class="w-full btn-ghost !justify-start flex items-center gap-3"><i data-lucide="calendar" class="w-4 h-4"></i> Schedule Interview</button>
+          <button class="w-full btn-ghost !justify-start flex items-center gap-3"><i data-lucide="credit-card" class="w-4 h-4"></i> Subscription</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-6 right-6 z-[120] glass-strong rounded-2xl px-5 py-3 shadow-2xl flex items-center gap-3 opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+  <i data-lucide="check-circle-2" class="w-5 h-5 text-green-500"></i>
+  <span id="toastMsg" class="font-medium text-sm">Success!</span>
+</div>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+  // Init Lucide
+  lucide.createIcons();
+
+  // Theme toggle
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'dark' || (!savedTheme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+    root.classList.add('dark');
+  }
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    root.classList.toggle('dark');
+    localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+    lucide.createIcons();
+  });
+
+  // Mobile menu
+  function toggleMobileMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  document.getElementById('mobileMenuBtn').addEventListener('click', toggleMobileMenu);
+
+  // Navbar shadow on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 20) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Animated counters
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = +el.dataset.target;
+        const duration = 1800;
+        const start = performance.now();
+        const format = (n) => {
+          if (n >= 1_000_000) return (n/1_000_000).toFixed(1) + 'M';
+          if (n >= 1_000) return (n/1_000).toFixed(n >= 10_000 ? 0 : 1) + 'K';
+          return n.toString();
+        };
+        const tick = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = format(Math.floor(target * eased));
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = format(target) + '+';
+        };
+        requestAnimationFrame(tick);
+        counterIO.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(el => counterIO.observe(el));
+
+  // Jobs data
+  const jobs = [
+    { title:'Senior Frontend Engineer', company:'Google', logo:'G', color:'from-blue-500 to-cyan-400', location:'Mountain View, CA', salary:'$150k - $200k', type:'Full-time', mode:'hybrid', tags:['React','TypeScript','Next.js'], posted:'2d ago', featured:true },
+    { title:'Product Designer', company:'Stripe', logo:'S', color:'from-pink-500 to-rose-500', location:'Remote', salary:'$120k - $160k', type:'Full-time', mode:'remote', tags:['Figma','UX','Design Systems'], posted:'1d ago', featured:true },
+    { title:'Backend Engineer', company:'Netflix', logo:'N', color:'from-red-500 to-rose-600', location:'Los Gatos, CA', salary:'$180k - $240k', type:'Full-time', mode:'onsite', tags:['Node.js','AWS','Microservices'], posted:'3d ago', featured:true },
+    { title:'Data Scientist', company:'Microsoft', logo:'M', color:'from-indigo-500 to-purple-500', location:'Remote', salary:'$140k - $190k', type:'Full-time', mode:'remote', tags:['Python','ML','TensorFlow'], posted:'5h ago', featured:true },
+    { title:'DevOps Engineer', company:'Vercel', logo:'V', color:'from-slate-700 to-slate-900', location:'Remote', salary:'$130k - $170k', type:'Full-time', mode:'remote', tags:['Kubernetes','Terraform','CI/CD'], posted:'1d ago', featured:false },
+    { title:'Marketing Manager', company:'Spotify', logo:'S', color:'from-emerald-500 to-teal-500', location:'Stockholm, SE', salary:'€80k - €110k', type:'Full-time', mode:'hybrid', tags:['Growth','SEO','Analytics'], posted:'4d ago', featured:false },
+  ];
+
+  function renderJobs(filter='all') {
+    const grid = document.getElementById('jobsGrid');
+    const filtered = filter === 'all' ? jobs : jobs.filter(j => j.mode === filter);
+    grid.innerHTML = filtered.map((j, i) => `
+      <div class="card p-6 reveal ${j.featured ? 'ring-1 ring-brand-500/30' : ''}" style="animation-delay:${i*60}ms">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${j.color} flex items-center justify-center text-white font-bold text-lg">${j.logo}</div>
+          <div class="flex items-center gap-2">
+            ${j.featured ? '<span class="badge"><i data-lucide="sparkles" class="w-3 h-3"></i> Featured</span>' : ''}
+            <button onclick="event.stopPropagation()" class="text-muted hover:text-brand-500"><i data-lucide="bookmark" class="w-5 h-5"></i></button>
+          </div>
+        </div>
+        <h3 class="font-display font-bold text-lg">${j.title}</h3>
+        <p class="text-sm text-soft mt-1">${j.company} • ${j.location}</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          ${j.tags.map(t => `<span class="text-xs px-2 py-1 rounded-lg bg-[var(--bg-soft)] text-soft">${t}</span>`).join('')}
+        </div>
+        <div class="flex items-center gap-3 mt-4 text-xs text-soft">
+          <span class="flex items-center gap-1"><i data-lucide="wallet" class="w-3.5 h-3.5"></i>${j.salary}</span>
+          <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i>${j.posted}</span>
+        </div>
+        <div class="flex items-center justify-between mt-5 pt-4 border-t border-soft">
+          <span class="badge" style="${j.mode==='remote'?'background:rgba(16,185,129,.15);color:#10b981':j.mode==='hybrid'?'background:rgba(245,158,11,.15);color:#f59e0b':''}">
+            ${j.mode==='remote'?'🌍 Remote':j.mode==='hybrid'?'🏢 Hybrid':'📍 On-site'}
+          </span>
+          <button onclick='openJobModal(${JSON.stringify(j).replace(/'/g,"&#39;")})' class="btn-primary !py-2 !px-4 text-sm ripple">Apply</button>
+        </div>
+      </div>
+    `).join('');
+    lucide.createIcons();
+    grid.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }
+  renderJobs();
+
+  // Job filters
+  document.querySelectorAll('[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderJobs(btn.dataset.filter);
+    });
+  });
+
+  // Categories
+  const categories = [
+    { name:'IT & Tech', icon:'cpu', count:2450, color:'from-blue-500 to-cyan-400' },
+    { name:'Software', icon:'code-2', count:3120, color:'from-indigo-500 to-purple-500' },
+    { name:'Marketing', icon:'megaphone', count:890, color:'from-pink-500 to-rose-500' },
+    { name:'Finance', icon:'trending-up', count:640, color:'from-emerald-500 to-teal-500' },
+    { name:'HR', icon:'users', count:420, color:'from-amber-500 to-orange-500' },
+    { name:'Healthcare', icon:'heart-pulse', count:780, color:'from-red-500 to-rose-500' },
+    { name:'Design', icon:'palette', count:1560, color:'from-fuchsia-500 to-pink-500' },
+    { name:'Engineering', icon:'wrench', count:1240, color:'from-slate-600 to-slate-800' },
+    { name:'Education', icon:'graduation-cap', count:530, color:'from-sky-500 to-blue-500' },
+    { name:'Sales', icon:'handshake', count:920, color:'from-violet-500 to-purple-500' },
+    { name:'Support', icon:'headphones', count:380, color:'from-lime-500 to-green-500' },
+    { name:'Freelance', icon:'briefcase', count:1840, color:'from-orange-500 to-red-500' },
+  ];
+  const catGrid = document.getElementById('categoriesGrid');
+  catGrid.innerHTML = categories.map(c => `
+    <div class="cat-card card p-5 cursor-pointer reveal">
+      <div class="cat-icon w-12 h-12 rounded-xl bg-gradient-to-br ${c.color} flex items-center justify-center mb-3">
+        <i data-lucide="${c.icon}" class="w-6 h-6 text-white"></i>
+      </div>
+      <h4 class="font-display font-bold">${c.name}</h4>
+      <p class="text-sm text-soft mt-1">${c.count.toLocaleString()} open jobs</p>
+    </div>
+  `).join('');
+  lucide.createIcons();
+  catGrid.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Testimonials
+  const testimonials = [
+    { name:'Emily Johnson', role:'Product Designer at Stripe', text:'JobHive helped me land my dream role in just 3 weeks. The AI matching is incredibly accurate!', avatar:'from-pink-400 to-rose-500', rating:5 },
+    { name:'David Chen', role:'Senior Engineer at Google', text:'The resume builder and interview prep tools are game-changers. Highly recommend to every job seeker.', avatar:'from-blue-400 to-indigo-500', rating:5 },
+    { name:'Priya Patel', role:'Marketing Lead at Spotify', text:'Beautiful interface, lightning-fast search, and the best job recommendations I\'ve ever seen.', avatar:'from-emerald-400 to-teal-500', rating:5 },
+    { name:'Marcus Lee', role:'CTO at StartupX', text:'As an employer, the quality of candidates we get through JobHive is unmatched. Worth every penny.', avatar:'from-amber-400 to-orange-500', rating:5 },
+  ];
+  let tIndex = 0;
+  const track = document.getElementById('testimonialTrack');
+  const dots = document.getElementById('testimonialDots');
+  track.innerHTML = testimonials.map(t => `
+    <div class="w-full flex-shrink-0 px-3">
+      <div class="card p-8 max-w-2xl mx-auto">
+        <div class="flex gap-1 mb-4">${'<i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>'.repeat(t.rating)}</div>
+        <p class="text-lg leading-relaxed">"${t.text}"</p>
+        <div class="flex items-center gap-3 mt-6 pt-6 border-t border-soft">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br ${t.avatar}"></div>
+          <div>
+            <div class="font-display font-bold">${t.name}</div>
+            <div class="text-sm text-soft">${t.role}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  lucide.createIcons();
+  dots.innerHTML = testimonials.map((_,i) => `<button class="w-2 h-2 rounded-full transition-all ${i===0?'bg-brand-500 w-6':'bg-[var(--border)]'}" data-i="${i}"></button>`).join('');
+
+  function updateTestimonial() {
+    track.style.transform = `translateX(-${tIndex*100}%)`;
+    dots.querySelectorAll('button').forEach((d,i) => {
+      d.className = `h-2 rounded-full transition-all ${i===tIndex?'bg-brand-500 w-6':'bg-[var(--border)] w-2'}`;
+    });
+  }
+  document.getElementById('nextTestimonial').addEventListener('click', () => { tIndex = (tIndex+1)%testimonials.length; updateTestimonial(); });
+  document.getElementById('prevTestimonial').addEventListener('click', () => { tIndex = (tIndex-1+testimonials.length)%testimonials.length; updateTestimonial(); });
+  dots.querySelectorAll('button').forEach(d => d.addEventListener('click', () => { tIndex = +d.dataset.i; updateTestimonial(); }));
+  setInterval(() => { tIndex = (tIndex+1)%testimonials.length; updateTestimonial(); }, 6000);
+
+  // Modals
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lucide.createIcons();
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  window.openModal = openModal;
+  window.closeModal = closeModal;
+
+  // Job modal
+  function openJobModal(job) {
+    const c = document.getElementById('jobModalContent');
+    c.innerHTML = `
+      <div class="p-6 lg:p-8">
+        <div class="flex items-start justify-between mb-6">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${job.color} flex items-center justify-center text-white font-bold text-2xl">${job.logo}</div>
+            <div>
+              <h3 class="font-display font-extrabold text-2xl">${job.title}</h3>
+              <p class="text-soft">${job.company} • ${job.location}</p>
+            </div>
+          </div>
+          <button onclick="closeModal('jobModal')" class="theme-toggle"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+          <div class="card !rounded-xl p-3"><div class="text-xs text-muted">Salary</div><div class="font-semibold text-sm mt-1">${job.salary}</div></div>
+          <div class="card !rounded-xl p-3"><div class="text-xs text-muted">Type</div><div class="font-semibold text-sm mt-1">${job.type}</div></div>
+          <div class="card !rounded-xl p-3"><div class="text-xs text-muted">Experience</div><div class="font-semibold text-sm mt-1">3-5 years</div></div>
+          <div class="card !rounded-xl p-3"><div class="text-xs text-muted">Posted</div><div class="font-semibold text-sm mt-1">${job.posted}</div></div>
+        </div>
+
+        <div class="mb-5">
+          <h4 class="font-display font-bold mb-2">Required Skills</h4>
+          <div class="flex flex-wrap gap-2">${job.tags.map(t=>`<span class="badge">${t}</span>`).join('')}</div>
+        </div>
+
+        <div class="mb-5">
+          <h4 class="font-display font-bold mb-2">Responsibilities</h4>
+          <ul class="space-y-2 text-sm text-soft">
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i>Lead the design and development of core product features</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i>Collaborate with cross-functional teams to ship high-quality code</li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i>Mentor junior engineers and contribute to technical strategy</li>
+          </ul>
+        </div>
+
+        <div class="mb-6">
+          <h4 class="font-display font-bold mb-2">Benefits</h4>
+          <div class="grid grid-cols-2 gap-2 text-sm">
+            <div class="flex items-center gap-2"><i data-lucide="heart" class="w-4 h-4 text-pink-500"></i> Health insurance</div>
+            <div class="flex items-center gap-2"><i data-lucide="plane" class="w-4 h-4 text-blue-500"></i> Unlimited PTO</div>
+            <div class="flex items-center gap-2"><i data-lucide="home" class="w-4 h-4 text-emerald-500"></i> Remote-friendly</div>
+            <div class="flex items-center gap-2"><i data-lucide="graduation-cap" class="w-4 h-4 text-amber-500"></i> Learning budget</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button onclick="closeModal('jobModal'); showToast('Application submitted! 🎉')" class="btn-primary ripple flex-1 flex items-center justify-center gap-2"><i data-lucide="send" class="w-4 h-4"></i> Apply Now</button>
+          <button class="btn-ghost flex items-center justify-center gap-2"><i data-lucide="bookmark" class="w-4 h-4"></i> Save</button>
+          <button class="btn-ghost flex items-center justify-center gap-2"><i data-lucide="share-2" class="w-4 h-4"></i> Share</button>
+        </div>
+      </div>
+    `;
+    openModal('jobModal');
+  }
+  window.openJobModal = openJobModal;
+
+  // Toast
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.remove('opacity-0','translate-y-4','pointer-events-none');
+    setTimeout(() => t.classList.add('opacity-0','translate-y-4','pointer-events-none'), 3000);
+  }
+  window.showToast = showToast;
+
+  // Ripple effect
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.ripple');
+    if (!btn) return;
+    const rect = btn.getBoundingClientRect();
+    const circle = document.createElement('span');
+    const d = Math.max(rect.width, rect.height);
+    circle.style.width = circle.style.height = d + 'px';
+    circle.style.left = (e.clientX - rect.left - d/2) + 'px';
+    circle.style.top = (e.clientY - rect.top - d/2) + 'px';
+    circle.className = 'ripple-circle';
+    btn.appendChild(circle);
+    setTimeout(() => circle.remove(), 600);
+  });
+
+  // Button hover gradient follow
+  document.querySelectorAll('.btn-primary').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      btn.style.setProperty('--x', ((e.clientX-r.left)/r.width*100)+'%');
+      btn.style.setProperty('--y', ((e.clientY-r.top)/r.height*100)+'%');
+    });
+  });
+
+  // ESC closes modals
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Register tab toggle
+  document.querySelectorAll('#registerModal [data-role]').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#registerModal [data-role]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
